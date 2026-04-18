@@ -1,0 +1,166 @@
+.walkthrough-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(5, 5, 16, 0.85);
+  backdrop-filter: blur(8px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.5s ease-out;
+}
+
+.walkthrough-overlay.closing {
+  animation: fadeOut 0.5s ease-out forwards;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeOut {
+  from { opacity: 1; }
+  to { opacity: 0; }
+}
+
+.walkthrough-card {
+  background: linear-gradient(135deg, rgba(15, 15, 40, 0.95), rgba(25, 25, 60, 0.95));
+  border: 1px solid rgba(108, 99, 255, 0.3);
+  border-radius: 24px;
+  padding: 0;
+  width: 420px;
+  max-width: 90vw;
+  overflow: hidden;
+  box-shadow: 0 25px 80px rgba(0, 0, 0, 0.5), 0 0 40px rgba(108, 99, 255, 0.2);
+  animation: slideUp 0.6s ease-out;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(30px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.walkthrough-progress {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.progress-bar {
+  height: 100%;
+  background: linear-gradient(90deg, #6c63ff, #00d4ff);
+  transition: width 0.5s ease-out;
+  box-shadow: 0 0 15px rgba(108, 99, 255, 0.5);
+}
+
+.walkthrough-content {
+  padding: 32px 36px 24px;
+  text-align: center;
+}
+
+.walkthrough-step-indicator {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  color: rgba(255, 255, 255, 0.4);
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+
+.walkthrough-title {
+  font-size: 26px;
+  font-weight: 700;
+  color: #ffffff;
+  margin-bottom: 16px;
+  letter-spacing: 0.5px;
+}
+
+.walkthrough-description {
+  font-size: 15px;
+  color: rgba(255, 255, 255, 0.7);
+  line-height: 1.7;
+  margin-bottom: 24px;
+}
+
+.walkthrough-dots {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  transition: all 0.3s ease;
+}
+
+.dot.active {
+  background: #6c63ff;
+  box-shadow: 0 0 15px rgba(108, 99, 255, 0.6);
+  transform: scale(1.2);
+}
+
+.dot.completed {
+  background: rgba(108, 99, 255, 0.5);
+}
+
+.walkthrough-actions {
+  display: flex;
+  justify-content: space-between;
+  padding: 20px 36px 28px;
+  gap: 12px;
+}
+
+.skip-btn {
+  padding: 12px 20px;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  color: rgba(255, 255, 255, 0.5);
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-size: 13px;
+  transition: all 0.2s ease;
+}
+
+.skip-btn:hover {
+  background: rgba(255, 255, 255, 0.05);
+  border-color: rgba(255, 255, 255, 0.25);
+  color: rgba(255, 255, 255, 0.7);
+}
+
+.next-btn {
+  flex: 1;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, #6c63ff, #5a52e0);
+  border: none;
+  color: white;
+  border-radius: 12px;
+  cursor: pointer;
+  font-family: var(--font-primary);
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  box-shadow: 0 4px 20px rgba(108, 99, 255, 0.4);
+}
+
+.next-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 25px rgba(108, 99, 255, 0.5);
+}
+
+.walkthrough-hint {
+  margin-top: 24px;
+  font-size: 12px;
+  color: rgba(255, 255, 255, 0.3);
+}
+
+.walkthrough-hint kbd {
+  background: rgba(255, 255, 255, 0.1);
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+}

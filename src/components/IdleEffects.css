@@ -1,0 +1,69 @@
+.idle-message {
+  position: fixed;
+  bottom: 100px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 22px;
+  background: rgba(10, 10, 30, 0.7);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(108, 99, 255, 0.15);
+  border-radius: 40px;
+  animation: idleFadeIn 0.6s ease-out, idleFadeOut 0.6s ease-in 5.4s forwards;
+  pointer-events: none;
+}
+
+.idle-icon {
+  font-size: 14px;
+  color: var(--color-accent-primary);
+  filter: drop-shadow(0 0 4px rgba(108, 99, 255, 0.4));
+}
+
+.idle-text {
+  font-family: var(--font-primary);
+  font-size: 12px;
+  color: var(--color-text-dim);
+  letter-spacing: 0.3px;
+  white-space: nowrap;
+}
+
+@keyframes idleFadeIn {
+  from { opacity: 0; transform: translateX(-50%) translateY(10px); }
+  to { opacity: 1; transform: translateX(-50%) translateY(0); }
+}
+
+@keyframes idleFadeOut {
+  from { opacity: 1; transform: translateX(-50%) translateY(0); }
+  to { opacity: 0; transform: translateX(-50%) translateY(-10px); }
+}
+
+.shooting-star {
+  position: fixed;
+  width: 100px;
+  height: 1px;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0));
+  transform: rotate(var(--angle));
+  animation: shootStar var(--duration) linear forwards;
+  filter: blur(0.3px);
+  box-shadow: 0 0 6px rgba(255, 255, 255, 0.4);
+}
+
+@keyframes shootStar {
+  0% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(0);
+  }
+  10% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: rotate(var(--angle)) translateX(calc(40vw));
+  }
+}
